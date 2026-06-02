@@ -126,6 +126,7 @@ def ground_plane(depths, samples=100, kernel=(1, 16), tol=0.12,
         best_coeffs[0] *= float(kernel[1])
         best_coeffs[1] *= float(kernel[0])
     best = max(1, _metric(pooled, best_coeffs, tol)) # give initial guess a slightly high value
+    #best = int(_metric(pooled, best_coeffs, tol)*1.1) + 1 # give initial guess a slightly high value
 
     # delegate tasks and get the best results
     if thread_pool is None:
